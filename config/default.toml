@@ -1,0 +1,18 @@
+[sensing]
+tags = ["T1", "T2", "T3"]
+near_cm = 150.0
+far_cm = 250.0
+confirm = 3
+stale_after_ms = 5000
+serial_port = "COM3"
+baudrate = 115200
+
+[decision]
+k = 2
+arm_ms = 3000
+lock_ms = 2000
+shares_file = "config/shares.toml"
+
+[runtime]
+dry_run = true
+log_level = "INFO"
