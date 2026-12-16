@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 830" width="1000" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<title>TrustAnchor 锚点接线原理图</title>
+<desc>ESP32 DevKit V1 通过 SPI 连接 DWM3000，USB 供电，含上拉下拉与去耦元件。</desc>
+<rect x="0" y="0" width="1000" height="830" fill="#ffffff"/>
+<style>
+.tt{font-size:22px;font-weight:600;fill:#1a1a1a}
+.st{font-size:14px;fill:#555}
+.bt{font-size:15px;font-weight:600;fill:#1a1a1a}
+.pt{font-size:13px;fill:#2c3e50}
+.wire{stroke:#2c3e50;stroke-width:2;fill:none}
+.pwr{stroke:#c0392b;stroke-width:2.5;fill:none}
+.gnd{stroke:#1a1a1a;stroke-width:2;fill:none}
+.sig{stroke:#2471a3;stroke-width:2;fill:none}
+.ctl{stroke:#7d3c98;stroke-width:2;fill:none}
+.pin{fill:#2c3e50}
+</style>
+
+<text class="tt" x="40" y="42">TrustAnchor · 锚点接线原理图（USB 供电）</text>
+<text class="st" x="40" y="66">1 个锚点插在电脑上 · 分立模块方案 B（一体化板方案 A 已内置这些连接，跳过此页）</text>
+
+<rect x="40" y="90" width="920" height="600" rx="12" fill="#fafbfc" stroke="#d5dbdb" stroke-width="1"/>
+
+<!-- USB -->
+<rect x="70" y="250" width="120" height="90" rx="8" fill="#eef2f7" stroke="#2471a3" stroke-width="2"/>
+<text class="bt" x="130" y="288" text-anchor="middle">USB</text>
+<text class="st" x="130" y="312" text-anchor="middle">来自 PC</text>
+<text class="st" x="130" y="332" text-anchor="middle">5V + GND</text>
+
+<!-- ESP32 -->
+<rect x="260" y="150" width="230" height="480" rx="10" fill="#e8f4f8" stroke="#2471a3" stroke-width="2"/>
+<text class="bt" x="375" y="185" text-anchor="middle">ESP32 DevKit V1</text>
+<text class="st" x="375" y="206" text-anchor="middle">主控 / USB 串口输出距离帧</text>
+
+<!-- DWM3000 -->
+<rect x="660" y="150" width="230" height="480" rx="10" fill="#f4ecf9" stroke="#7d3c98" stroke-width="2"/>
+<text class="bt" x="775" y="185" text-anchor="middle">DWM3000 模块</text>
+<text class="st" x="775" y="206" text-anchor="middle">UWB 测距 · 仅 3.3V</text>
+
+<!-- pins ESP32 right edge -->
+<circle class="pin" cx="490" cy="255" r="4"/><text class="pt" x="484" y="260" text-anchor="end">3V3</text>
+<circle class="pin" cx="490" cy="300" r="4"/><text class="pt" x="484" y="305" text-anchor="end">GND</text>
+<circle class="pin" cx="490" cy="345" r="4"/><text class="pt" x="484" y="350" text-anchor="end">GPIO18 (SCK)</text>
+<circle class="pin" cx="490" cy="390" r="4"/><text class="pt" x="484" y="395" text-anchor="end">GPIO19 (MISO)</text>
+<circle class="pin" cx="490" cy="435" r="4"/><text class="pt" x="484" y="440" text-anchor="end">GPIO23 (MOSI)</text>
+<circle class="pin" cx="490" cy="480" r="4"/><text class="pt" x="484" y="485" text-anchor="end">GPIO5 (CS)</text>
+<circle class="pin" cx="490" cy="525" r="4"/><text class="pt" x="484" y="530" text-anchor="end">GPIO27 (RST)</text>
+<circle class="pin" cx="490" cy="570" r="4"/><text class="pt" x="484" y="575" text-anchor="end">GPIO34 (IRQ)</text>
+<circle class="pin" cx="260" cy="600" r="4"/><text class="pt" x="268" y="605">VIN (5V)</text>
+<circle class="pin" cx="260" cy="635" r="4"/><text class="pt" x="268" y="640">GND</text>
+
+<!-- pins DWM left edge -->
+<circle class="pin" cx="660" cy="255" r="4"/><text class="pt" x="668" y="260">VCC</text>
+<circle class="pin" cx="660" cy="300" r="4"/><text class="pt" x="668" y="305">GND</text>
+<circle class="pin" cx="660" cy="345" r="4"/><text class="pt" x="668" y="350">SPICLK</text>
+<circle class="pin" cx="660" cy="390" r="4"/><text class="pt" x="668" y="395">SPIMISO</text>
+<circle class="pin" cx="660" cy="435" r="4"/><text class="pt" x="668" y="440">SPIMOSI</text>
+<circle class="pin" cx="660" cy="480" r="4"/><text class="pt" x="668" y="485">SPICSn</text>
+<circle class="pin" cx="660" cy="525" r="4"/><text class="pt" x="668" y="530">RSTn</text>
+<circle class="pin" cx="660" cy="570" r="4"/><text class="pt" x="668" y="575">GPIO8/IRQ</text>
+<circle class="pin" cx="660" cy="615" r="4"/><text class="pt" x="668" y="620">WAKEUP</text>
+
+<!-- USB to ESP32 power -->
+<path class="pwr" d="M190 275 L190 600 L256 600"/>
+<text class="st" x="196" y="450" fill="#c0392b">5V</text>
+<path class="gnd" d="M190 315 L190 635 L256 635"/>
+
+<!-- main horizontal wiring -->
+<path class="pwr" d="M494 255 L656 255"/>
+<path class="gnd" d="M494 300 L656 300"/>
+<path class="sig" d="M494 345 L656 345"/>
+<path class="sig" d="M494 390 L656 390"/>
+<path class="sig" d="M494 435 L656 435"/>
+<path class="sig" d="M494 480 L656 480"/>
+<path class="ctl" d="M494 525 L656 525"/>
+<path class="ctl" d="M494 570 L656 570"/>
+<!-- WAKEUP tie to GND -->
+<path class="gnd" d="M660 615 L635 615 L635 300 L656 300"/>
+
+<!-- net labels -->
+<text class="st" x="575" y="248" text-anchor="middle" fill="#c0392b">3.3V（禁用 5V）</text>
+<text class="st" x="575" y="338" text-anchor="middle" fill="#2471a3">SCK</text>
+<text class="st" x="575" y="383" text-anchor="middle" fill="#2471a3">MISO</text>
+<text class="st" x="575" y="428" text-anchor="middle" fill="#2471a3">MOSI</text>
+<text class="st" x="575" y="473" text-anchor="middle" fill="#2471a3">CS</text>
+<text class="st" x="575" y="518" text-anchor="middle" fill="#7d3c98">RST</text>
+<text class="st" x="575" y="563" text-anchor="middle" fill="#7d3c98">IRQ</text>
+<text class="st" x="620" y="600" text-anchor="middle" fill="#555">WAKEUP 不用则接地</text>
+
+<!-- aux components panel -->
+<rect x="40" y="710" width="920" height="105" rx="10" fill="#fffaf0" stroke="#e6b800" stroke-width="1.5"/>
+<text class="bt" x="60" y="738">辅助元件（就近接在模块引脚旁）</text>
+<text class="pt" x="60" y="766">R1 10kΩ：VCC ↔ RSTn 上拉（不接可能不启动）</text>
+<text class="pt" x="60" y="790">R2 100kΩ：IRQ ↔ GND 下拉（Qorvo 手册推荐，防睡眠时误中断）</text>
+<text class="pt" x="450" y="766">C1 100nF + C2 10µF：VCC ↔ GND 去耦，靠近 VCC 脚</text>
+<text class="pt" x="450" y="790">杜邦线 &lt; 10cm；过长需把 SPI 时钟降到 &lt; 2MHz</text>
+<text class="pt" x="820" y="766" fill="#c0392b">⚠ 上电前量 VCC = 3.3V</text>
+
+<!-- legend -->
+<line x1="60" y1="820" x2="100" y2="820" class="pwr"/><text class="st" x="106" y="824">电源</text>
+<line x1="170" y1="820" x2="210" y2="820" class="sig"/><text class="st" x="216" y="824">SPI 信号</text>
+<line x1="310" y1="820" x2="350" y2="820" class="ctl"/><text class="st" x="356" y="824">控制</text>
+<line x1="420" y1="820" x2="460" y2="820" class="gnd"/><text class="st" x="466" y="824">地</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 830" width="1000" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<title>TrustAnchor 标签接线原理图</title>
+<desc>锂电池经 TP4056 充电、升压模块到 ESP32 VIN，SPI 连接 DWM3000，含开关与去耦。</desc>
+<rect x="0" y="0" width="1000" height="830" fill="#ffffff"/>
+<style>
+.tt{font-size:22px;font-weight:600;fill:#1a1a1a}
+.st{font-size:14px;fill:#555}
+.bt{font-size:15px;font-weight:600;fill:#1a1a1a}
+.pt{font-size:13px;fill:#2c3e50}
+.pwr{stroke:#c0392b;stroke-width:2.5;fill:none}
+.gnd{stroke:#1a1a1a;stroke-width:2;fill:none}
+.sig{stroke:#2471a3;stroke-width:2;fill:none}
+.ctl{stroke:#7d3c98;stroke-width:2;fill:none}
+.pin{fill:#2c3e50}
+</style>
+
+<text class="tt" x="40" y="42">TrustAnchor · 标签接线原理图（电池供电）</text>
+<text class="st" x="40" y="66">共需 3 个，分别烧录为 T1 / T2 / T3 · 随身携带，任意 2 个在场才授权</text>
+
+<rect x="40" y="90" width="920" height="600" rx="12" fill="#fafbfc" stroke="#d5dbdb" stroke-width="1"/>
+
+<!-- battery -->
+<rect x="60" y="250" width="110" height="90" rx="8" fill="#fdf2e9" stroke="#c0392b" stroke-width="2"/>
+<text class="bt" x="115" y="288" text-anchor="middle">锂电池</text>
+<text class="st" x="115" y="312" text-anchor="middle">3.7V</text>
+<text class="st" x="115" y="332" text-anchor="middle">500-1000mAh</text>
+
+<!-- TP4056 -->
+<rect x="210" y="245" width="120" height="100" rx="8" fill="#fdf2e9" stroke="#c0392b" stroke-width="2"/>
+<text class="bt" x="270" y="282" text-anchor="middle">TP4056</text>
+<text class="st" x="270" y="304" text-anchor="middle">充电+保护</text>
+<text class="st" x="270" y="326" text-anchor="middle">Type-C 口</text>
+
+<!-- switch -->
+<circle cx="380" cy="295" r="10" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<line x1="380" y1="295" x2="398" y2="282" class="pwr"/>
+<text class="st" x="380" y="330" text-anchor="middle">SW 开关</text>
+
+<!-- boost -->
+<rect x="420" y="245" width="120" height="100" rx="8" fill="#fdf2e9" stroke="#c0392b" stroke-width="2"/>
+<text class="bt" x="480" y="282" text-anchor="middle">升压模块</text>
+<text class="st" x="480" y="304" text-anchor="middle">3.7V → 5V</text>
+<text class="st" x="480" y="326" text-anchor="middle">≥1A</text>
+
+<!-- ESP32 -->
+<rect x="600" y="150" width="190" height="480" rx="10" fill="#e8f4f8" stroke="#2471a3" stroke-width="2"/>
+<text class="bt" x="695" y="185" text-anchor="middle">ESP32 DevKit V1</text>
+<text class="st" x="695" y="206" text-anchor="middle">标签主控</text>
+
+<!-- DWM3000 -->
+<rect x="830" y="150" width="130" height="480" rx="10" fill="#f4ecf9" stroke="#7d3c98" stroke-width="2"/>
+<text class="bt" x="895" y="185" text-anchor="middle">DWM3000</text>
+<text class="st" x="895" y="206" text-anchor="middle">仅 3.3V</text>
+
+<!-- power chain -->
+<path class="pwr" d="M170 295 L206 295"/>
+<path class="pwr" d="M330 295 L370 295"/>
+<path class="pwr" d="M390 295 L416 295"/>
+<path class="pwr" d="M540 295 L596 295"/>
+<text class="st" x="560" y="288" fill="#c0392b">5V</text>
+<!-- ESP32 VIN pin left -->
+<circle class="pin" cx="600" cy="295" r="4"/><text class="pt" x="608" y="290">VIN</text>
+
+<!-- ESP32 right pins to DWM -->
+<circle class="pin" cx="790" cy="255" r="4"/><text class="pt" x="784" y="260" text-anchor="end">3V3</text>
+<circle class="pin" cx="790" cy="300" r="4"/><text class="pt" x="784" y="305" text-anchor="end">GND</text>
+<circle class="pin" cx="790" cy="345" r="4"/><text class="pt" x="784" y="350" text-anchor="end">GPIO18 SCK</text>
+<circle class="pin" cx="790" cy="390" r="4"/><text class="pt" x="784" y="395" text-anchor="end">GPIO19 MISO</text>
+<circle class="pin" cx="790" cy="435" r="4"/><text class="pt" x="784" y="440" text-anchor="end">GPIO23 MOSI</text>
+<circle class="pin" cx="790" cy="480" r="4"/><text class="pt" x="784" y="485" text-anchor="end">GPIO5 CS</text>
+<circle class="pin" cx="790" cy="525" r="4"/><text class="pt" x="784" y="530" text-anchor="end">GPIO27 RST</text>
+<circle class="pin" cx="790" cy="570" r="4"/><text class="pt" x="784" y="575" text-anchor="end">GPIO34 IRQ</text>
+
+<circle class="pin" cx="830" cy="255" r="4"/><text class="pt" x="838" y="260">VCC</text>
+<circle class="pin" cx="830" cy="300" r="4"/><text class="pt" x="838" y="305">GND</text>
+<circle class="pin" cx="830" cy="345" r="4"/><text class="pt" x="838" y="350">CLK</text>
+<circle class="pin" cx="830" cy="390" r="4"/><text class="pt" x="838" y="395">MISO</text>
+<circle class="pin" cx="830" cy="435" r="4"/><text class="pt" x="838" y="440">MOSI</text>
+<circle class="pin" cx="830" cy="480" r="4"/><text class="pt" x="838" y="485">CSn</text>
+<circle class="pin" cx="830" cy="525" r="4"/><text class="pt" x="838" y="530">RSTn</text>
+<circle class="pin" cx="830" cy="570" r="4"/><text class="pt" x="838" y="575">IRQ</text>
+
+<path class="pwr" d="M794 255 L826 255"/>
+<path class="gnd" d="M794 300 L826 300"/>
+<path class="sig" d="M794 345 L826 345"/>
+<path class="sig" d="M794 390 L826 390"/>
+<path class="sig" d="M794 435 L826 435"/>
+<path class="sig" d="M794 480 L826 480"/>
+<path class="ctl" d="M794 525 L826 525"/>
+<path class="ctl" d="M794 570 L826 570"/>
+
+<text class="st" x="810" y="248" text-anchor="middle" fill="#c0392b">3.3V</text>
+
+<!-- common ground -->
+<path class="gnd" d="M115 340 L115 690 L895 690 L895 630"/>
+<text class="st" x="500" y="685" text-anchor="middle">公共地 GND（所有模块共地）</text>
+
+<!-- notes -->
+<rect x="40" y="710" width="920" height="105" rx="10" fill="#fffaf0" stroke="#e6b800" stroke-width="1.5"/>
+<text class="bt" x="60" y="738">关键点</text>
+<text class="pt" x="60" y="766">① 升压输出接 ESP32 的 VIN（5V 引脚），由板载 LDO 降到 3V3，再给 DWM3000 供电</text>
+<text class="pt" x="60" y="790">② 不要直接把 5V 接到 DWM3000 的 VCC —— 会烧模块</text>
+<text class="pt" x="500" y="766">③ R1 10kΩ：VCC↔RSTn 上拉；R2 100kΩ：IRQ↔GND 下拉</text>
+<text class="pt" x="500" y="790">④ C1 100nF + C2 10µF：VCC↔GND 去耦，靠近模块</text>
+</svg>
