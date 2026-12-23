@@ -16,3 +16,5 @@ shares_file = "config/shares.toml"
 [runtime]
 dry_run = true
 log_level = "INFO"
+# Hotkey used by StopRemoteDesktop to disconnect a remote-desktop session.
+remote_desktop_hotkey = ["ctrl", "shift", "alt", "d"]

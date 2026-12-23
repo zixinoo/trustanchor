@@ -15,8 +15,13 @@ python -m trustanchor init-shares --secret 123456789 --k 2 --tags T1 T2 T3 --out
 python -m trustanchor run --simulate --dry-run
 ```
 
-The simulated run feeds three near frames followed by three far frames. In
+The simulated run feeds three near frames followed by three far frames and
+generates in-memory demo shares when `config/shares.toml` is absent. In
 dry-run mode actions print what they would do instead of executing.
+
+`--dry-run` / `--no-dry-run` override `runtime.dry_run` in `config/default.toml`.
+Because the config defaults to `dry_run = true`, you must pass `--no-dry-run`
+to actually execute the privacy actions and lock the workstation.
 
 ## Real hardware
 
@@ -24,7 +29,7 @@ dry-run mode actions print what they would do instead of executing.
 2. Implement `do_range()` for your driver and provision three tag ids.
 3. Set `serial_port` in `config/default.toml`.
 4. Generate shares with `init-shares` and copy one share to each tag.
-5. Run `python -m trustanchor run` (drop `--dry-run` to actually lock).
+5. Run `python -m trustanchor run --no-dry-run` to actually lock (omit the flag to stay in dry-run when `runtime.dry_run = true`).
 
 Requires Python 3.11+. Optional: `pip install -e .[desktop]` for pyautogui and
 pyserial.

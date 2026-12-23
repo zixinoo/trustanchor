@@ -34,6 +34,7 @@ class AppConfig:
     decision: DecisionConfig = field(default_factory=DecisionConfig)
     dry_run: bool = True
     log_level: str = "INFO"
+    remote_desktop_hotkey: tuple[str, ...] = ("ctrl", "shift", "alt", "d")
 
 
 def load_config(path: str | Path) -> AppConfig:
@@ -59,6 +60,9 @@ def load_config(path: str | Path) -> AppConfig:
         ),
         dry_run=bool(runtime.get("dry_run", True)),
         log_level=str(runtime.get("log_level", "INFO")),
+        remote_desktop_hotkey=tuple(
+            str(k) for k in runtime.get("remote_desktop_hotkey", ("ctrl", "shift", "alt", "d"))
+        ),
     )
 
 

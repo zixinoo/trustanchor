@@ -3,44 +3,80 @@
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 import sys
 from pathlib import Path
+from typing import Mapping
 
 from .actions.chain import ActionChain
 from .actions.windows import ClearClipboard, LockWorkstation, MuteAudio, StopRemoteDesktop
 from .config import AppConfig, load_config, load_shares
-from .daemon import Daemon, logger
+from .daemon import Daemon
 from .decision.shamir import SharePoint, split
 from .decision.threshold import ThresholdGate
-from .models import DistanceFrame
+from .models import DistanceFrame, Share
 from .sensing.source import SerialSource, SimulatedSource
 
 
-def build_gate(config: AppConfig, root: Path) -> ThresholdGate:
-    share_path = Path(config.decision.shares_file)
-    if not share_path.is_absolute():
-        share_path = root / share_path
-    return ThresholdGate(load_shares(share_path), k=config.decision.k)
+def shares_path(config: AppConfig, root: Path) -> Path:
+    path = Path(config.decision.shares_file)
+    return path if path.is_absolute() else root / path
 
 
-def build_chain() -> ActionChain:
+def build_gate(
+    config: AppConfig, root: Path, shares: Mapping[str, Share] | None = None
+) -> ThresholdGate:
+    if shares is None:
+        path = shares_path(config, root)
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"shares file not found: {path}. Generate it first with: "
+                "python -m trustanchor init-shares --secret <int> --k 2 "
+                f"--tags {' '.join(config.sensing.tags)} --out {config.decision.shares_file}"
+            )
+        shares = load_shares(path)
+    return ThresholdGate(shares, k=config.decision.k)
+
+
+def build_chain(config: AppConfig) -> ActionChain:
+    # StateMachine emits "duress", "prepare_privacy" and "lock" separately, so
+    # registering an action in more than one group would execute it twice.
     return ActionChain().add(
         "prepare_privacy",
         ClearClipboard(),
-        StopRemoteDesktop(),
+        StopRemoteDesktop(config.remote_desktop_hotkey),
         MuteAudio(),
-    ).add("lock", LockWorkstation()).add(
-        "duress", ClearClipboard(), StopRemoteDesktop(), MuteAudio(), LockWorkstation()
-    )
+    ).add("lock", LockWorkstation())
+
+
+def apply_dry_run_override(config: AppConfig, args: argparse.Namespace) -> AppConfig:
+    """Let the CLI explicitly override the config file's dry_run setting."""
+    if args.dry_run is not None:
+        config.dry_run = args.dry_run
+    return config
 
 
 def cmd_run(args: argparse.Namespace) -> int:
     root = Path(args.root)
-    config = load_config(root / args.config)
-    config.dry_run = args.dry_run or config.dry_run
-    gate = build_gate(config, root)
+    config = apply_dry_run_override(load_config(root / args.config), args)
+
+    if args.simulate and not shares_path(config, root).is_file():
+        points = split(123456789, config.decision.k, len(config.sensing.tags))
+        shares = {
+            tag: Share(tag=tag, x=p.x, y=p.y)
+            for tag, p in zip(config.sensing.tags, points)
+        }
+        print(
+            "simulate: shares file missing; using generated in-memory demo shares",
+            file=sys.stderr,
+        )
+        gate = build_gate(config, root, shares=shares)
+    else:
+        try:
+            gate = build_gate(config, root)
+        except (FileNotFoundError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
     source: SerialSource | SimulatedSource
     clock = None
     if args.simulate:
@@ -66,7 +102,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     else:
         source = SerialSource(config.sensing.serial_port, config.sensing.baudrate)
         frames = source.frames()
-    Daemon(config, source, gate, build_chain(), clock=clock).run(frames)
+    Daemon(config, source, gate, build_chain(config), clock=clock).run(frames)
     return 0
 
 
@@ -102,7 +138,12 @@ def main() -> int:
     run_p = sub.add_parser("run", help="run the lock daemon")
     run_p.add_argument("--config", default="config/default.toml")
     run_p.add_argument("--simulate", action="store_true")
-    run_p.add_argument("--dry-run", action="store_true")
+    run_p.add_argument(
+        "--dry-run",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="override config runtime.dry_run; use --no-dry-run to execute actions",
+    )
 
     share_p = sub.add_parser("init-shares", help="generate Shamir shares")
     share_p.add_argument("--secret", type=int, required=True)

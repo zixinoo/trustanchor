@@ -20,6 +20,7 @@ class _Tracker:
     streak: int = 0
     smoothed_cm: float | None = None
     last_seen_ms: int = 0
+    last_seq: int | None = None
 
 
 TimeFn = Callable[[], int]
@@ -54,6 +55,12 @@ class PresenceJudge:
         tracker = self._trackers.get(frame.tag)
         if tracker is None:
             return TagState.UNKNOWN
+
+        # Per-tag seq must strictly increase. Replayed or out-of-order frames
+        # are dropped before they can influence presence (see docs/protocol.md).
+        if tracker.last_seq is not None and frame.seq <= tracker.last_seq:
+            return tracker.state
+        tracker.last_seq = frame.seq
 
         # Freshness is measured with the HOST clock, not frame.timestamp_ms.
         # The firmware timestamp is ESP32 millis() (origin at boot), while the
